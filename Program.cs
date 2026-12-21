@@ -1,39 +1,49 @@
+using System.Text.Encodings.Web;
+using System.Text.Json.Serialization;
 using ScheduleApp.Models;
 using ScheduleApp.Repositories;
 using ScheduleApp.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
-builder.Services.AddControllers();
+// Настройка контроллеров и JSON-сериализации для REST API
+builder.Services.AddControllers()
+    .AddJsonOptions(options =>
+    {
+        options.JsonSerializerOptions.WriteIndented = true;
+        options.JsonSerializerOptions.Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping;
+        options.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter());
+    });
 
-// Регистрация слоев приложения (Этап 2 и Этап 3)
+// Встроенная генерация спецификации OpenAPI (.NET 10)
+builder.Services.AddOpenApi();
+
+// Регистрация слоев архитектуры (DI)
 builder.Services.AddSingleton<IScheduleRepository, JsonScheduleRepository>();
 builder.Services.AddSingleton<IDirectoryRepository, JsonDirectoryRepository>();
 builder.Services.AddScoped<IScheduleService, ScheduleService>();
 
-// --- ПРОВЕРКА JSON-ХРАНИЛИЩА (Этап 3) ---
-var repository = new JsonScheduleRepository();
-var service = new ScheduleService(repository);
+var app = builder.Build();
 
-if (service.GetSchedule().Count == 0)
+// Включаем OpenAPI JSON и интерактивный интерфейс Swagger UI
+app.MapOpenApi();
+app.UseSwaggerUI(options =>
 {
-    service.CreateLesson(new ScheduleItem(DayOfWeekShort.Пн, 1, "26 хэв", LessonType.Theoretical, "Математика", 108));
-    service.CreateLesson(new ScheduleItem(DayOfWeekShort.Пн, 2, "63 тр", LessonType.Theoretical, "Устройство и экспл. автомобилей", 201));
-    service.CreateLesson(new ScheduleItem(DayOfWeekShort.Вт, 1, "47 ту", LessonType.Production, "ПО"));
-    service.CreateLesson(new ScheduleItem(DayOfWeekShort.Ср, 3, "43 шт", LessonType.Theoretical, "Информатика", 202));
-    Console.WriteLine("Файл Data/schedule.json был пуст. Добавлены 4 тестовых занятия.");
-}
-else
+    options.SwaggerEndpoint("/openapi/v1.json", "CollegeScheduleApp API v1");
+});
+
+// Инициализация начальных данных при первом запуске, если schedule.json пуст
+using (var scope = app.Services.CreateScope())
 {
-    Console.WriteLine($"Данные успешно восстановлены из Data/schedule.json после перезапуска ({service.GetSchedule().Count} записей):");
-    foreach (var item in service.GetSchedule())
+    var scheduleService = scope.ServiceProvider.GetRequiredService<IScheduleService>();
+    if (scheduleService.GetSchedule().Count == 0)
     {
-        Console.WriteLine(item.ToString());
+        scheduleService.CreateLesson(new ScheduleItem(DayOfWeekShort.Пн, 1, "26 хэв", LessonType.Theoretical, "Математика", 108));
+        scheduleService.CreateLesson(new ScheduleItem(DayOfWeekShort.Пн, 2, "63 тр", LessonType.Theoretical, "Устройство и экспл. автомобилей", 201));
+        scheduleService.CreateLesson(new ScheduleItem(DayOfWeekShort.Вт, 1, "47 ту", LessonType.Production, "ПО"));
+        scheduleService.CreateLesson(new ScheduleItem(DayOfWeekShort.Ср, 3, "43 шт", LessonType.Theoretical, "Информатика", 202));
     }
 }
-// -----------------------------------------
-
-var app = builder.Build();
 
 app.UseHttpsRedirection();
 app.UseAuthorization();
