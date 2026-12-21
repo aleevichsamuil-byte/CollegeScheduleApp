@@ -8,6 +8,7 @@ builder.Services.AddControllers();
 
 // Регистрация слоев приложения (Этап 2 и Этап 3)
 builder.Services.AddSingleton<IScheduleRepository, JsonScheduleRepository>();
+builder.Services.AddSingleton<IDirectoryRepository, JsonDirectoryRepository>();
 builder.Services.AddScoped<IScheduleService, ScheduleService>();
 
 // --- ПРОВЕРКА JSON-ХРАНИЛИЩА (Этап 3) ---
