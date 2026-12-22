@@ -5,17 +5,8 @@
     "LessonNumber": 1,
     "GroupName": "26 хэв",
     "Type": "Theoretical",
-    "Subject": "Математика",
+    "Subject": "Белпрофлексика",
     "Classroom": 108
-  },
-  {
-    "Id": "81ca027c-04ba-4a88-b495-71b900fbc775",
-    "DayOfWeek": "Пн",
-    "LessonNumber": 2,
-    "GroupName": "63 тр",
-    "Type": "Theoretical",
-    "Subject": "Устройство и экспл. автомобилей",
-    "Classroom": 201
   },
   {
     "Id": "80e75181-69c6-4320-a71b-cd108ecc9543",
@@ -27,12 +18,21 @@
     "Classroom": null
   },
   {
-    "Id": "1796c9bd-b746-4674-802e-c60fcb182ac9",
-    "DayOfWeek": "Ср",
-    "LessonNumber": 3,
-    "GroupName": "43 шт",
+    "Id": "eb92fbc5-8e99-4d08-a809-0ee957d56b18",
+    "DayOfWeek": "Чт",
+    "LessonNumber": 1,
+    "GroupName": "26 хэв",
+    "Type": "Production",
+    "Subject": "ПО",
+    "Classroom": null
+  },
+  {
+    "Id": "1b0cf455-0fa7-4f9b-a18f-0eccad59e85e",
+    "DayOfWeek": "Пт",
+    "LessonNumber": 1,
+    "GroupName": "47 ту",
     "Type": "Theoretical",
-    "Subject": "Информатика",
-    "Classroom": 202
+    "Subject": "Спецтехнология",
+    "Classroom": 302
   }
 ]
