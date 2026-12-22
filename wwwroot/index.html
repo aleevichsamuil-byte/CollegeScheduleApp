@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Расписание занятий — Ивьевский государственный колледж</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <h1>УО «Ивьевский государственный колледж»</h1>
+            <p>Система учета расписания занятий</p>
+        </div>
+    </header>
+
+    <main class="container main-grid">
+        <!-- Левая колонка: Форма добавления / редактирования / замены -->
+        <section class="card form-section">
+            <h2 id="formTitle">Добавить занятие</h2>
+            <div id="alertBox" class="alert hidden"></div>
+
+            <form id="scheduleForm" autocomplete="off">
+                <input type="hidden" id="lessonId">
+                <input type="hidden" id="formMode" value="create">
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="dayOfWeek">День недели</label>
+                        <select id="dayOfWeek" required>
+                            <option value="Пн">Понедельник (Пн)</option>
+                            <option value="Вт">Вторник (Вт)</option>
+                            <option value="Ср">Среда (Ср)</option>
+                            <option value="Чт">Четверг (Чт)</option>
+                            <option value="Пт">Пятница (Пт)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="lessonNumber">Номер урока</label>
+                        <select id="lessonNumber" required>
+                            <option value="1">1 урок</option>
+                            <option value="2">2 урок</option>
+                            <option value="3">3 урок</option>
+                            <option value="4">4 урок</option>
+                            <option value="5">5 урок</option>
+                            <option value="6">6 урок</option>
+                            <option value="7">7 урок</option>
+                            <option value="8">8 урок</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="groupName">Учебная группа</label>
+                    <select id="groupName" required></select>
+                </div>
+
+                <div class="form-group">
+                    <label for="lessonType">Вид обучения</label>
+                    <select id="lessonType" required>
+                        <option value="Theoretical">Теоретическое обучение</option>
+                        <option value="Production">Производственное обучение</option>
+                    </select>
+                </div>
+
+                <div id="theoreticalFields">
+                    <div class="form-group">
+                        <label for="subject">Учебный предмет</label>
+                        <select id="subject"></select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="classroom">Аудитория главного корпуса</label>
+                        <select id="classroom"></select>
+                    </div>
+                </div>
+
+
+                <div id="productionNote" class="info-note hidden">
+                    Для производственного обучения автоматически указывается предмет <strong>«ПО»</strong>, место проведения — <strong>лаборатории производственных мастерских</strong>.
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" id="submitBtn" class="btn btn-primary">Сохранить в расписание</button>
+                    <button type="button" id="cancelBtn" class="btn btn-secondary hidden">Отмена</button>
+                </div>
+            </form>
+        </section>
+
+        <!-- Правая колонка: Фильтры и таблица расписания -->
+        <section class="card table-section">
+            <div class="table-header">
+                <h2>Текущее расписание</h2>
+                <div class="filters">
+                    <select id="filterGroup">
+                        <option value="">Все группы</option>
+                    </select>
+                    <select id="filterDay">
+                        <option value="">Все дни</option>
+                        <option value="Пн">Пн</option>
+                        <option value="Вт">Вт</option>
+                        <option value="Ср">Ср</option>
+                        <option value="Чт">Чт</option>
+                        <option value="Пт">Пт</option>
+                    </select>
+                    <button type="button" id="resetFiltersBtn" class="btn btn-outline">Сбросить</button>
+                </div>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>День</th>
+                            <th>Урок</th>
+                            <th>Группа</th>
+                            <th>Вид</th>
+                            <th>Предмет</th>
+                            <th>Аудитория / Место</th>
+                            <th>Действия</th>
+                        </tr>
+                    </thead>
+                    <tbody id="scheduleTableBody">
+                        <tr><td colspan="7" class="empty-cell">Загрузка расписания...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
